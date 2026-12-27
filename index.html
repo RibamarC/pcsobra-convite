@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Convite · Diário de Obra</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: linear-gradient(160deg, #0b2545, #1b4f8a); color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  main { width: min(440px, 92vw); }
+  .marca { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .logo { width: 52px; height: 52px; border-radius: 14px; background: #f26b1d; display: grid; place-items: center; font-size: 28px; }
+  h1 { font-size: 22px; margin: 0; } small { opacity: .75; }
+  .cartao { background: #fff; color: #16202c; border-radius: 18px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  p { line-height: 1.45; margin: 0 0 14px; }
+  a.botao { display: block; text-align: center; text-decoration: none; font-weight: 700; padding: 15px; border-radius: 14px; margin-top: 10px; }
+  .abrir { background: #f26b1d; color: #fff; }
+  .instalar { background: #eef3f9; color: #13427a; }
+  .dica { font-size: 13px; color: #5b6878; margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marca"><div class="logo">⛑️</div><div><h1>Diário de Obra</h1><small>Apontador</small></div></div>
+  <div class="cartao">
+    <p id="texto">Convite para preencher o Diário de Obra.</p>
+    <a class="botao abrir" id="abrir" href="#">Abrir no app</a>
+    <a class="botao instalar" id="instalar" href="#">Ainda não tenho o app: instalar</a>
+    <p class="dica">Depois de instalar, volte ao WhatsApp e toque no link do convite de novo.<br>Esta página não guarda nenhum dado: o convite vai no próprio link.</p>
+  </div>
+</main>
+<script>
+  // O convite vai depois do # (o navegador não envia essa parte para o site).
+  var APP = "br.com.pcsobra.diario.apontador";
+  var INSTALAR = "https://github.com/RibamarC/pcsobra-app/releases/download/teste/diario-obra-apontador.apk"; // trocar pela Play Store quando publicar
+  var dados = (location.hash || "").replace(/^#/, "");
+  try {
+    var c = JSON.parse(decodeURIComponent(escape(atob(dados.replace(/-/g, "+").replace(/_/g, "/")))));
+    if (c && c.r && c.o) document.getElementById("texto").innerHTML = "<b></b> liberou para você o Diário de Obra da obra <b></b>.";
+    var b = document.querySelectorAll("#texto b");
+    if (b.length) { b[0].textContent = c.r; b[1].textContent = c.o; }
+  } catch (e) {}
+  var intent = "intent://convite/" + dados + "#Intent;scheme=pcsobraapontador;package=" + APP + ";S.browser_fallback_url=" + encodeURIComponent(INSTALAR) + ";end";
+  document.getElementById("abrir").href = dados ? intent : "#";
+  document.getElementById("instalar").href = INSTALAR;
+  if (dados && /Android/i.test(navigator.userAgent)) setTimeout(function () { location.href = intent; }, 300);
+</script>
+</body>
+</html>
